@@ -88,3 +88,7 @@ make add behavior
 - `README.md` — Installation and contribution guide
 - `CHANGELOG.md` — Release history (managed by towncrier)
 - `CLAUDE.md` — This file
+
+## Shared across the OAG/AO Plone repos
+
+@~/.claude/templates/plone-fleet.md
