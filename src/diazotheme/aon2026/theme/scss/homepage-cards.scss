@@ -1,0 +1,73 @@
+// Homepage card images (AN-62).
+//
+// Editors insert a card image through the image dialog and leave its output
+// alone; this gives it the home style, so nobody hand-edits the HTML. The
+// hook is a wrapper the homepage's edited text carries,
+// <div id="ao-home-cards">, so the style travels with the HTML into copies
+// and previews.
+//
+// Inside it, the image at the top of a card fills the card's width and is
+// cropped: 4:3 in a 3-column row (Latest news), 200px tall in a 4-column row
+// (Other news). "At the top" is the dialog's <picture> straight under
+// .card, inside the card's link, inside a .ratio wrapper copied from a
+// hand-made card, or inside the <figure> a captioned image gets. Images in
+// .card-body are not matched, and neither are the hand-made <img> tags
+// already on the page, whose inline styles keep doing their job.
+//
+// Any picture variant, alignment or caption the editor picks keeps this
+// layout; the variant changes only the file the browser loads.
+//
+// Three lint rules are off for this file, deliberately: the hook is an id by
+// decision (AN-62, 2026-11-30: unique, and needs no ancestor to be safe);
+// float and margin need !important because the alignment classes
+// (.image-left, .image-right) @extend Bootstrap's float and spacing
+// utilities, which are !important themselves (_content_base.scss); and the
+// selectors name the dialog's own markup, a > picture > img, which is three
+// type selectors by nature.
+// stylelint-disable selector-max-id, declaration-no-important, selector-max-type
+
+@mixin ao-card-top-image() {
+  > picture img,
+  > a > picture img,
+  > .ratio picture img,
+  > figure img,
+  > a > figure img {
+    @content;
+  }
+}
+
+#ao-home-cards {
+  .card {
+    > picture,
+    > a > picture,
+    > .ratio picture,
+    > figure,
+    > a > figure {
+      display: block;
+      float: none !important;
+      width: 100%;
+      margin: 0 !important;
+    }
+
+    @include ao-card-top-image() {
+      display: block;
+      float: none !important;
+      width: 100%;
+      margin: 0 !important;
+      object-fit: cover;
+    }
+  }
+
+  .row-cols-md-3 .card {
+    @include ao-card-top-image() {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .row-cols-md-4 .card {
+    @include ao-card-top-image() {
+      height: 200px;
+    }
+  }
+}

@@ -25914,6 +25914,44 @@ table.invisible > :not(caption) > * > * {
   padding-bottom: 1rem;
 }
 
+#ao-home-cards .card > picture,
+#ao-home-cards .card > a > picture,
+#ao-home-cards .card > .ratio picture,
+#ao-home-cards .card > figure,
+#ao-home-cards .card > a > figure {
+  display: block;
+  float: none !important;
+  width: 100%;
+  margin: 0 !important;
+}
+#ao-home-cards .card > picture img,
+#ao-home-cards .card > a > picture img,
+#ao-home-cards .card > .ratio picture img,
+#ao-home-cards .card > figure img,
+#ao-home-cards .card > a > figure img {
+  display: block;
+  float: none !important;
+  width: 100%;
+  margin: 0 !important;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+#ao-home-cards .row-cols-md-3 .card > picture img,
+#ao-home-cards .row-cols-md-3 .card > a > picture img,
+#ao-home-cards .row-cols-md-3 .card > .ratio picture img,
+#ao-home-cards .row-cols-md-3 .card > figure img,
+#ao-home-cards .row-cols-md-3 .card > a > figure img {
+  height: auto;
+  aspect-ratio: 4/3;
+}
+#ao-home-cards .row-cols-md-4 .card > picture img,
+#ao-home-cards .row-cols-md-4 .card > a > picture img,
+#ao-home-cards .row-cols-md-4 .card > .ratio picture img,
+#ao-home-cards .row-cols-md-4 .card > figure img,
+#ao-home-cards .row-cols-md-4 .card > a > figure img {
+  height: 200px;
+}
+
 .breadcrumb-item a {
   color: #086ca3;
 }

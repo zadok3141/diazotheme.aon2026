@@ -3,7 +3,12 @@
 ## 1.1.1 (unreleased)
 
 
-- Nothing changed yet.
+- Homepage card images take the home style from the image dialog's own
+   output: inside `<div id="ao-home-cards">`, the image at the top of a card
+   fills the card's width and is cropped, 4:3 in a 3-column row (Latest news)
+   and 200px tall in a 4-column row (Other news), whatever size, alignment or
+   caption the editor picks. Nothing changes until the homepage's text gains
+   the wrapper; hand-made card images keep their inline styles. (AN-62)
 
 
 ## 1.1.0 (2026-10-30)
