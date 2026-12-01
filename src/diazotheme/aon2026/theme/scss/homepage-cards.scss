@@ -58,6 +58,22 @@
     }
   }
 
+  // The news cards' frame (AN-62, 2026-12-01): the thick grey border, larger
+  // corner radius and clipped image corners that each card used to carry as
+  // border-secondary border-3 rounded-3 overflow-hidden, so a card in the
+  // edited text is just <div class="card h-100">. Scoped to cards in the two
+  // news rows: a card anywhere else inside the wrapper (Our people's, whose
+  // row has no row-cols-md-* class) keeps its own look.
+  .row-cols-md-3 .card,
+  .row-cols-md-4 .card {
+    --bs-card-border-width: 3px;
+    --bs-card-border-color: var(--bs-secondary);
+    --bs-card-border-radius: var(--bs-border-radius-lg);
+    --bs-card-inner-border-radius: calc(var(--bs-border-radius-lg) - 3px);
+
+    overflow: hidden;
+  }
+
   .row-cols-md-3 .card {
     @include ao-card-top-image() {
       height: auto;
