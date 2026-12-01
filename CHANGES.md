@@ -10,6 +10,13 @@
    caption the editor picks. Nothing changes until the homepage's text gains
    the wrapper; hand-made card images keep their inline styles. (AN-62)
 
+- Homepage news cards get their frame from the theme: inside
+   `<div id="ao-home-cards">`, a card in a 3-column or 4-column row has the
+   3px grey border, larger corner radius and clipped image corners that each
+   card carried as `border-secondary border-3 rounded-3 overflow-hidden`, so
+   the edited text needs only `<div class="card h-100">`. Cards outside those
+   rows (Our people) are not touched. (AN-62)
+
 
 ## 1.1.0 (2026-10-30)
 

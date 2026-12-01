@@ -25936,6 +25936,14 @@ table.invisible > :not(caption) > * > * {
   -o-object-fit: cover;
   object-fit: cover;
 }
+#ao-home-cards .row-cols-md-3 .card,
+#ao-home-cards .row-cols-md-4 .card {
+  --bs-card-border-width: 3px;
+  --bs-card-border-color: var(--bs-secondary);
+  --bs-card-border-radius: var(--bs-border-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--bs-border-radius-lg) - 3px);
+  overflow: hidden;
+}
 #ao-home-cards .row-cols-md-3 .card > picture img,
 #ao-home-cards .row-cols-md-3 .card > a > picture img,
 #ao-home-cards .row-cols-md-3 .card > .ratio picture img,
